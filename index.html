@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: white  !
+important;
+    font-family: Arial, sans-serif;
+}
+}
+
+/* FLOATING HEARTS BACKGROUND */
+.bg-heart {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    transform: rotate(45deg);
+    animation: floatUp linear infinite;
+    opacity: 0.8;
+}
+
+.bg-heart::before,
+.bg-heart::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: pink;
+    border-radius: 50%;
+}
+
+.bg-heart::before { top: -10px; }
+.bg-heart::after { left: -10px; }
+
+/* CENTER CONTENT */
+.content {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+}
+
+/* PHOTO */
+.photo {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 5px solid pink;
+    box-shadow: 0 0 35px pink;
+}
+
+.photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+/* TEXT */
+h1 {
+    margin-top: 20px;
+    font-size: 22px;
+    padding: 0 20px;
+    color: #ffb6ff;
+    text-shadow: 0 0 10px pink;
+}
+
+/* TAP HEART EXPLOSION */
+.heart {
+    position: fixed;
+    width: 18px;
+    height: 18px;
+    background: red;
+    transform: rotate(45deg);
+    animation: explode 1.2s ease forwards;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: red;
+    border-radius: 50%;
+}
+
+.heart::before { top: -9px; }
+.heart::after { left: -9px; }
+
+@keyframes explode {
+    to {
+        transform: translateY(-120px) rotate(45deg) scale(0);
+        opacity: 0;
+    }
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(100vh) rotate(45deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-120px) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* MUSIC HINT */
+.tap {
+    position: fixed;
+    bottom: 20px;
+    width: 100%;
+    text-align: center;
+    font-size: 14px;
+    color: #ffc0cb;
+    opacity: 0.8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="content">
+    <div class="photo">
+        <img id="photo" src="love.jpg" alt="My Love">
+    </div>
+
+    <h1>You are the most beautiful girl I’ve ever seen in my life ❤️</h1>
+</div>
+
+<div class="tap">Tap anywhere 💖</div>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<script>
+// ❤️ FLOATING BACKGROUND HEARTS
+function createBgHeart() {
+    const h = document.createElement("div");
+    h.className = "bg-heart";
+    h.style.left = Math.random() * window.innerWidth + "px";
+    h.style.animationDuration = (6 + Math.random() * 6) + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 12000);
+}
+setInterval(createBgHeart, 500);
+
+// 📸 PHOTO SLIDER
+const photos = ["love.jpg", "love2.jpg", "love3.jpg"];
+let i = 0;
+const img = document.getElementById("photo");
+
+setInterval(() => {
+    img.style.opacity = 0;
+    img.style.transform = "scale(0.9)";
+    setTimeout(() => {
+        i = (i + 1) % photos.length;
+        img.src = photos[i];
+        img.style.opacity = 1;
+        img.style.transform = "scale(1)";
+    }, 800);
+}, 3000);
+
+// 🎶 MUSIC + 💖 HEART EXPLOSION (ON TAP)
+let musicPlayed = false;
+const music = document.getElementById("music");
+
+document.addEventListener("click", e => {
+
+    // Start music (iPhone rule)
+    if (!musicPlayed) {
+        music.play();
+        musicPlayed = true;
+        document.querySelector(".tap").style.display = "none";
+    }
+
+    // Heart explosion
+    for (let i = 0; i < 10; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = e.clientX + (Math.random()*40 - 20) + "px";
+        heart.style.top = e.clientY + (Math.random()*40 - 20) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 1200);
+    }
+});
+</script>
+
+</body>
+</html>
